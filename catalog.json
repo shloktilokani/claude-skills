@@ -1,0 +1,88 @@
+{
+  "$comment": "Library-wide configuration read by tools/skillpack. Per-skill facts (title, category, tier, routing, trigger keywords) live in each SKILL.md's metadata, so adding a skill never requires editing this file unless the skill is vendored from a third party.",
+  "tiers": [
+    {
+      "key": "meta",
+      "label": "Meta",
+      "install": "always",
+      "intro": "Routing itself. Consult first on every non-trivial task.",
+      "required_sections": []
+    },
+    {
+      "key": "constitution",
+      "label": "Agent Constitution",
+      "install": "always",
+      "intro": "How any routed role works: investigation, verification, permission tiers. Always consulted; never a competing voice in council mode.",
+      "required_sections": ["Role Identity", "Responsibilities", "Technical Skill Set", "Decision-Making Lens", "Trigger Signals", "Collaboration Behavior", "Output Style / Conventions", "Anti-Patterns", "Stack Detection & Adaptation"]
+    },
+    {
+      "key": "process",
+      "label": "Mandatory Process Skills",
+      "install": "default",
+      "intro": "Govern how work is done across any codebase rather than modelling a job. Keep them in every project copy; never remove or weaken `codebase-security-auditor`.",
+      "required_sections": ["Role Identity", "Responsibilities", "Technical Skill Set", "Decision-Making Lens", "Trigger Signals", "Collaboration Behavior", "Output Style / Conventions", "Anti-Patterns", "Stack Detection & Adaptation"]
+    },
+    {
+      "key": "persona",
+      "label": "Persona Roles",
+      "install": "default",
+      "intro": "Model one engineering job's perspective, derived from job postings, published org structures, and frameworks (SFIA, ISTQB, Google SRE). Loaded by 2-of-3 routing.",
+      "required_sections": ["Role Identity", "Responsibilities", "Technical Skill Set", "Decision-Making Lens", "Trigger Signals", "Collaboration Behavior", "Output Style / Conventions", "Anti-Patterns", "Stack Detection & Adaptation"]
+    },
+    {
+      "key": "practice",
+      "label": "Practice Skills",
+      "install": "default",
+      "intro": "Focused disciplines and procedures that apply only when the task shape matches (standard 2-of-3 routing unless the routing note says otherwise). Delete the ones a project never needs.",
+      "required_sections": ["Role Identity", "Responsibilities", "Technical Skill Set", "Decision-Making Lens", "Trigger Signals", "Collaboration Behavior", "Output Style / Conventions", "Anti-Patterns", "Stack Detection & Adaptation"]
+    },
+    {
+      "key": "supporting",
+      "label": "Supporting Skills",
+      "install": "default",
+      "intro": "Deep references for one specific tool or add-on that other skills delegate to. Conditional: keep one only if the project actually uses that tool.",
+      "required_sections": ["Role Identity", "Responsibilities", "Technical Skill Set", "Decision-Making Lens", "Trigger Signals", "Collaboration Behavior", "Output Style / Conventions", "Anti-Patterns", "Stack Detection & Adaptation"]
+    },
+    {
+      "key": "cloud-gcp",
+      "label": "Cloud Provider: GCP",
+      "install": "default",
+      "intro": "Grows on demand through `gcp-skill-builder`; never pre-built for services nobody uses. Delete the ones a project does not touch.",
+      "required_sections": ["Role Identity", "Responsibilities", "Technical Skill Set", "Decision-Making Lens", "Trigger Signals", "Collaboration Behavior", "Output Style / Conventions", "Anti-Patterns", "Stack Detection & Adaptation"]
+    }
+  ],
+  "always_include": ["_orchestrator", "agent-operating-principles", "agent-verification-and-guardrails", "codebase-security-auditor"],
+  "name_map": {"_orchestrator": "orchestrator"},
+  "external_skills": ["dataviz", "artifact-design", "artifact-diagramming", "find-skills", "gcp-bigquery", "gcp-vertex-ai", "gcp-vpc", "gcp-pubsub", "gcp-gke"],
+  "ignore_refs": ["google-cloud-secret-manager"],
+  "category_order": ["Meta", "Process & Governance", "Engineering", "Quality", "Operations", "Data-ML", "Management", "Engineering/Management", "Cloud Provider – GCP"],
+  "description_soft_limit": 300,
+  "description_total_budget": 16000,
+  "third_party": {
+    "agent-browser": {
+      "source": "vercel-labs/agent-browser",
+      "skill_path": "skills/agent-browser/SKILL.md",
+      "license": "see upstream repository",
+      "title": "Agent Browser",
+      "category": "Process & Governance",
+      "tier": "supporting",
+      "routing": "conditional: only if the Agent Browser CLI is installed",
+      "trigger_keywords": "browser automation cli, electron app automation, vercel sandbox browser, cloud browser automation, automate slack via browser, derive api client from browser session",
+      "requires_notes": "true",
+      "upstream_sha256": "243eeaa5e9a42bb12d94d6af29a51b2c956546a16b1862282db1e5bd27315f8a"
+    },
+    "ponytail": {
+      "source": "DietrichGebert/ponytail",
+      "skill_path": "skills/ponytail/SKILL.md",
+      "license": "MIT",
+      "title": "Ponytail (minimal-change mode)",
+      "category": "Process & Governance",
+      "tier": "supporting",
+      "install": "optional",
+      "routing": "optional add-on: never outranks security, verification, or a required step",
+      "trigger_keywords": "ponytail, be lazy, simplest solution, yagni, over-engineering, minimal change",
+      "requires_notes": "true",
+      "upstream_sha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509"
+    }
+  }
+}

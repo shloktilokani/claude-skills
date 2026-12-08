@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -NoProfile -File db_tools/query-local.ps1 *)",
+      "Bash(powershell -NoProfile -File db_tools/query-dev.ps1 *)",
+      "Bash(bash db_tools/query-local.sh *)",
+      "Bash(bash db_tools/query-dev.sh *)"
+    ],
+    "ask": [
+      "Bash(powershell -NoProfile -File db_tools/execute-local.ps1 *)",
+      "Bash(bash db_tools/execute-local.sh *)",
+      "Edit(./db_tools/*.ps1)",
+      "Edit(./db_tools/*.sh)"
+    ],
+    "deny": [
+      "Read(./db_tools/mysql-credentials.cnf)",
+      "Edit(./db_tools/mysql-credentials.cnf)",
+      "Bash(*mysql-credentials.cnf*)",
+      "Bash(*defaults-extra-file*)",
+      "Bash(*.mylogin.cnf*)",
+      "Bash(*MYSQL_PWD*)",
+      "Bash(mysql *)",
+      "Bash(*mysql.exe*)",
+      "Bash(mysqldump*)",
+      "Bash(mysql_config_editor*)",
+      "Bash(psql *)",
+      "Bash(*PGPASSWORD*)",
+      "Bash(*.pgpass*)",
+      "Read(~/.pgpass)",
+      "Bash(gcloud secrets versions access*)",
+      "Bash(gcloud sql connect*)",
+      "Bash(*secretmanager.googleapis.com*)",
+      "Bash(*cloud-sql-proxy*)",
+      "Bash(*cloud_sql_proxy*)"
+    ]
+  }
+}

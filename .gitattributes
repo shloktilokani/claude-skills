@@ -1,0 +1,16 @@
+# Store every text file with LF in the repository and check it out with LF everywhere.
+# skillpack hashes skill trees after normalising line endings, but a consistent checkout keeps
+# diffs, shell scripts, and hook commands working on every OS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+
+# PowerShell scripts tolerate LF; batch files do not.
+*.bat text eol=crlf
+*.cmd text eol=crlf

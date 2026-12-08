@@ -1,0 +1,151 @@
+/*
+ * Low-vision border mode: a site-wide, opt-in version of the rules in ../SKILL.md.
+ * Outlines, boldness and spacing only. Every colour comes from the app's design tokens, so the
+ * mode follows the user's selected appearance (system / light / dark) with no mode-specific rules.
+ *
+ * Turn it on with:  <html data-accessibility-borders="true">
+ * (set from a user setting and persist it; never switch it on silently).
+ *
+ * Adapting it to an app:
+ *   1. Map the four --lv-* aliases below to the app's own tokens. That block is the only place
+ *      that names app tokens; the rest of the file uses the aliases.
+ *   2. Replace the card / chart-mark selectors (.lv-card, [data-lv-card], [data-lv-mark]) with the
+ *      app's real component classes, or add those attributes to the components.
+ *   3. Before enabling, find every state drawn ONLY with box-shadow, opacity or a tint (pressed
+ *      buttons, highlighted cells, dividers) and re-express it with a border or label: the first
+ *      rule below removes shadows and would erase that meaning.
+ */
+
+/* ---------------------------------------------------------------- token aliases (map these) */
+[data-accessibility-borders="true"] {
+	--lv-outline: var(--color-text);              /* outlines read as clearly as body text */
+	--lv-focus: var(--color-focus);               /* the app's focus or brand accent token */
+	--lv-surface: var(--color-surface);           /* flat, opaque card and cell fill */
+	--lv-surface-sunken: var(--color-surface-sunken); /* table headers, wells */
+}
+
+/* ---------------------------------------------------------------- no ambient effects */
+/* Shadows, blur and motion are decoration at most; meaning must never depend on them. */
+[data-accessibility-borders="true"] *,
+[data-accessibility-borders="true"] *::before,
+[data-accessibility-borders="true"] *::after {
+	box-shadow: none !important;
+	text-shadow: none !important;
+	filter: none !important;
+	transition: none !important;
+	animation: none !important;
+}
+
+/* ---------------------------------------------------------------- inputs and selects */
+[data-accessibility-borders="true"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-accessibility-borders="true"] select,
+[data-accessibility-borders="true"] textarea {
+	border: 2.5px solid var(--lv-outline) !important;
+	background-color: var(--lv-surface) !important;
+	color: var(--color-text) !important;
+	border-radius: 0 !important;
+}
+
+[data-accessibility-borders="true"] input:focus-visible,
+[data-accessibility-borders="true"] select:focus-visible,
+[data-accessibility-borders="true"] textarea:focus-visible {
+	outline: 3.5px dashed var(--lv-focus) !important;
+	outline-offset: 2px !important;
+	position: relative;
+	z-index: 2; /* keep the focus ring above neighbouring outlines */
+}
+
+/* ---------------------------------------------------------------- buttons and links */
+[data-accessibility-borders="true"] button,
+[data-accessibility-borders="true"] [role="button"] {
+	border: 3px solid var(--lv-outline) !important;
+	/* Keep at least 2px clear space between this border and the label: check computed padding. */
+}
+
+[data-accessibility-borders="true"] button:focus-visible,
+[data-accessibility-borders="true"] [role="button"]:focus-visible {
+	outline: 4px solid var(--lv-focus) !important;
+	outline-offset: 3px !important;
+	text-decoration: underline !important; /* a focus change that does not rely on colour */
+}
+
+[data-accessibility-borders="true"] a:focus-visible,
+[data-accessibility-borders="true"] [tabindex]:focus-visible {
+	outline: 4px dashed var(--lv-focus) !important;
+	outline-offset: 3px !important;
+}
+
+/* ---------------------------------------------------------------- cards, tiles, callouts */
+/* Replace with the app's card classes. */
+[data-accessibility-borders="true"] .lv-card,
+[data-accessibility-borders="true"] [data-lv-card] {
+	border: 2px solid var(--lv-outline) !important;
+	background: var(--lv-surface) !important; /* flat and opaque: no gradient, no translucency */
+	padding: max(12px, 0.75rem) !important;
+}
+
+/* ---------------------------------------------------------------- HTML / SVG chart marks */
+/* For canvas chart libraries, set the library's border/stroke options instead (see ../SKILL.md). */
+[data-accessibility-borders="true"] [data-lv-mark] {
+	outline: 2px solid var(--lv-outline); /* HTML bars */
+	stroke: var(--lv-outline);            /* SVG rect / path / circle */
+	stroke-width: 2px;
+	opacity: 1 !important;                /* "faded" is not a state; use a thicker outline or label */
+}
+
+[data-accessibility-borders="true"] [data-lv-figure] {
+	font-weight: 700 !important;
+	font-size: max(11.5px, 0.72rem) !important;
+}
+
+/* ---------------------------------------------------------------- tables */
+[data-accessibility-borders="true"] table {
+	border-collapse: collapse !important;
+	border: 2px solid var(--lv-outline) !important;
+}
+
+[data-accessibility-borders="true"] th,
+[data-accessibility-borders="true"] td {
+	border: 2px solid var(--lv-outline) !important;
+	padding: 9px 12px !important;
+	color: var(--color-text) !important;
+}
+
+[data-accessibility-borders="true"] th {
+	background-color: var(--lv-surface-sunken) !important;
+	font-weight: 800 !important;
+}
+
+[data-accessibility-borders="true"] td {
+	background-color: var(--lv-surface) !important;
+	font-weight: 600 !important;
+}
+
+[data-accessibility-borders="true"] td:focus-within,
+[data-accessibility-borders="true"] th:focus-within {
+	outline: 3px solid var(--lv-focus) !important;
+	outline-offset: -3px !important;
+}
+
+/* ---------------------------------------------------------------- forced colours (Windows High Contrast) */
+/* The browser replaces author colours here: use system colour keywords; shadows are already gone. */
+@media (forced-colors: active) {
+	[data-accessibility-borders="true"] input,
+	[data-accessibility-borders="true"] select,
+	[data-accessibility-borders="true"] textarea,
+	[data-accessibility-borders="true"] button,
+	[data-accessibility-borders="true"] table,
+	[data-accessibility-borders="true"] th,
+	[data-accessibility-borders="true"] td,
+	[data-accessibility-borders="true"] .lv-card,
+	[data-accessibility-borders="true"] [data-lv-card] {
+		border-color: CanvasText !important;
+	}
+	[data-accessibility-borders="true"] [data-lv-mark] {
+		outline-color: CanvasText;
+		stroke: CanvasText;
+	}
+	[data-accessibility-borders="true"] :focus-visible {
+		outline-color: Highlight !important;
+	}
+}
