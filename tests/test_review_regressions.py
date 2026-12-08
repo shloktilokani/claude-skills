@@ -162,7 +162,7 @@ def _filter_script(tmp_path):
     src = re.sub(r"'<[A-Za-z_ -]*>'", "'x'", src)
     src = src[: src.index("command -v mysql")] + "echo PASSED-FILTER\n"
     p = tmp_path / "filter.sh"
-    p.write_text(src, encoding="utf-8", newline="\n")
+    p.write_bytes(src.encode("utf-8"))  # LF kept as-is; write_text(newline=) needs Python 3.10+
     return p
 
 

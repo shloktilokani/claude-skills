@@ -21,4 +21,6 @@ Append dated entries; supersede old ones explicitly rather than rewriting them.
   are not listed (patterns would also catch read-only forms); create branches with `git switch -c`.
   `git fetch origin main:main` matches the allowed `git fetch*` rule but writes the local `main` ref;
   use `git switch main` + `git pull --ff-only` (both ask).
+- CI runs on `ubuntu-24.04`, not `ubuntu-latest`: setup-python has no 3.9 build for Ubuntu 26.04,
+  and 3.9 is the lowest version the README promises. Revisit when 3.9 support is dropped.
 - Third-party skills: `ponytail` (MIT), `agent-browser` (Apache-2.0, upstream `vercel-labs/agent-browser`).

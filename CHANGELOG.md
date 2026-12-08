@@ -8,6 +8,9 @@ Dependabot for pinned actions, CODEOWNERS, a PR template, `CLAUDE.md`, `.ai/` pr
 `.claude/settings.json` (tiered git/gh permissions, secrets deny, routing and memory hooks, a guard
 against editing the `.claude/skills/` dogfood install). No change to skills or `skillpack`.
 
+**Fix.** Test suite runs on Python 3.9 again (`write_text(newline=)` is 3.10+); CI now runs on
+`ubuntu-24.04` because `ubuntu-latest` has no 3.9 build.
+
 ## 2.0.0 (restructure/v2)
 
 **Layout.** Skills moved from `.claude/skills/` to a flat `skills/`; templates, docs, tests, and a
